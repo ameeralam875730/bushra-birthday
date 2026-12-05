@@ -376,9 +376,9 @@
 
     </div>
 
-    <!-- YEH HAI AAPKA GAANA -->
+    <!-- YEH HAI AAPKA GAANA (Ab isme song.mpeg likha hai) -->
     <audio id="mySong">
-        <source src="song.mp3" type="audio/mpeg">
+        <source src="song.mpeg" type="audio/mpeg">
     </audio>
 
     <script>
@@ -431,24 +431,39 @@
         enterBtn.addEventListener('click', () => {
             // 1. Hide Intro & Play Music
             introScreen.classList.add('hidden');
-            mySong.play().catch(function(error) {
-                console.log("Music play failed. Error:", error);
-            });
-
-            // 2. Show the waiting text at the bottom
-            waitText.classList.add('show');
             
-            // 3. Show Reveal Screen after a cinematic delay
+            // Audio play with proper error handling
+            let playPromise = mySong.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    // Gaana chal gaya! Ab wait text dikhao
+                    waitText.classList.add('show');
+                    
+                    // Song khatam hone par wait text hatao
+                    mySong.addEventListener('ended', () => {
+                        waitText.classList.remove('show');
+                    });
+                }).catch(error => {
+                    // Gaana nahi chala (file missing ya naam galat hai)
+                    console.log("Music play failed. Please check if 'song.mpeg' is uploaded properly. Error:", error);
+                    
+                    // Fallback: Wait text mat dikhao, direct message type karo
+                    waitText.classList.remove('show');
+                });
+            } else {
+                // Older browsers fallback
+                waitText.classList.add('show');
+                mySong.addEventListener('ended', () => {
+                    waitText.classList.remove('show');
+                });
+            }
+            
+            // 2. Show Reveal Screen after a cinematic delay & start typing
             setTimeout(() => {
                 revealScreen.classList.add('active');
-                startTypingEffect(); // Message turant type hona shuru ho jayega jaise pehle hota tha
+                startTypingEffect(); 
             }, 800);
-
-            // 4. Listen for when the song ends
-            mySong.addEventListener('ended', () => {
-                // Song khatam! Ab wait text hatao
-                waitText.classList.remove('show');
-            });
         });
 
         // --- 3. TYPING EFFECT ---
