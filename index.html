@@ -376,9 +376,10 @@
 
     </div>
 
-    <!-- YEH HAI AAPKA GAANA (Ab isme song.mpeg likha hai) -->
+    <!-- YEH HAI AAPKA GAANA (Ab isme direct raw link hai) -->
+    <!-- Note: Agar aapka GitHub username ya repo name alag hai, toh neeche link mein badalna padega -->
     <audio id="mySong">
-        <source src="song.mpeg" type="audio/mpeg">
+        <source src="https://raw.githubusercontent.com/ameeralam875730/bushra-birthday/main/song.mpeg" type="audio/mpeg">
     </audio>
 
     <script>
@@ -445,8 +446,8 @@
                         waitText.classList.remove('show');
                     });
                 }).catch(error => {
-                    // Gaana nahi chala (file missing ya naam galat hai)
-                    console.log("Music play failed. Please check if 'song.mpeg' is uploaded properly. Error:", error);
+                    // Gaana nahi chala
+                    console.log("Music play failed. Please check the link or file. Error:", error);
                     
                     // Fallback: Wait text mat dikhao, direct message type karo
                     waitText.classList.remove('show');
